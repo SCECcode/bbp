@@ -38,6 +38,19 @@ from __future__ import division, print_function
 # Import Python modules
 import os
 import sys
+import glob
+
+def find_input_file(input_dir, station_name, extension):
+    """
+    Find the input file for a given station
+    """
+    input_list = glob.glob("%s%s*%s*.%s" %
+                           (input_dir, os.sep, station_name, extension))
+    if len(input_list) != 1:
+        print("[ERROR]: Can't find input file for station %s" % (station_name))
+        sys.exit(1)
+
+    return input_list[0]
 
 def main():
     """
@@ -73,7 +86,7 @@ def main():
         station_name = tokens[2]
 
         # Create PSA input filename
-        psa_filename = os.path.join(input_folder, "%s.rd50" % (station_name))
+        psa_filename = find_input_file(input_folder, station_name, "rd50")
 
         # Open RotD50 file
         psa_file = open(psa_filename, 'r')

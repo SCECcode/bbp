@@ -115,11 +115,11 @@ def main():
         # Print output
         if output_mode == "all":
             print("%2.3f   %2.3f   %s   %7.5e   %7.5e" %
-                  (lon, lat, station, vel_peak, acc_peak))
+                  (lat, lon, station, vel_peak, acc_peak))
         elif output_mode in ["pga", "pga-log", "pga-g", "pga-g-log"]:
-            print("%2.3f   %2.3f   %7.5e" % (lon, lat, acc_peak))
+            print("%2.3f   %2.3f   %7.5e" % (lat, lon, acc_peak))
         elif output_mode in ["pgv", "pgv-log"]:
-            print("%2.3f   %2.3f   %7.5e" % (lon, lat, vel_peak))
+            print("%2.3f   %2.3f   %7.5e" % (lat, lon, vel_peak))
         else:
             print("Invalid output mode!")
             sys.exit(-1)
