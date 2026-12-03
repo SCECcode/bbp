@@ -69,7 +69,7 @@ char **av;
 {
 struct gridparam gp;
 char gridfile[256], gridout[256];
-FILE *fpw, *fpr, *fopfile();
+FILE *fpw, *fpr, *fopfile(char *, char *);
 float *flon, *flat, modellon, modellat, modelrot, x, y;
 float ar1, ar2, ar3, ar4, latavg;
 float cosR, sinR, kmlon, kmlat;
@@ -326,7 +326,7 @@ int nxlen, nylen, nzlen;
 int nx, ny, nz;
 int i, j;
 
-FILE *fpr, *fpw, *fopfile();
+FILE *fpr, *fpw, *fopfile(char *, char *);
 char str[512];
 
 float hmin = 1.0e+15;

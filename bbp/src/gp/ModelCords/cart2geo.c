@@ -24,7 +24,7 @@
 
 main(int ac,char **av)
 {
-FILE *fpw, *fpr, *fopfile();
+FILE *fpw, *fpr, *fopfile(char *, char *);
 float rlon, rlat, east, nort, ref_lon, ref_lat;
 float latavg, kmlon, kmlat;
 

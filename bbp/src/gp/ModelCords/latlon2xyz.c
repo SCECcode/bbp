@@ -28,7 +28,7 @@ struct statinfo
 
 main(int ac,char **av)
 {
-FILE *fopfile(), *fp;
+FILE *fopfile(char *, char *), *fp;
 struct statinfo *si;
 float mlat, mlon;
 float kperd_n, kperd_e, xlen, ylen, xs, ys;

@@ -4,7 +4,7 @@ main(ac,av)
 int ac;
 char **av;
 {
-FILE *fpw, *fpr, *fopfile();
+FILE *fpw, *fpr, *fopfile(char *, char *);
 float lonp, latp;
 int nx, ny, npts, i, j, ix, iy;
 int jp, ip, nedge;

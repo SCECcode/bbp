@@ -15,7 +15,7 @@ main (ac, av)
 int ac;
 char **av;
 {
-FILE *fopfile(), *fpw;
+FILE *fopfile(char *, char *), *fpw;
 float lat, lon, len, wid, strike, dip, kperd_e, kperd_n, latarg;
 float flat[4], flon[4];
 float cosA, sinA, cosD, sinD, l2, ws, dsn, dse, ddn, dde;

@@ -19,7 +19,7 @@
 
 main(int ac,char **av)
 {
-FILE *fpw, *fpr, *fopfile();
+FILE *fpw, *fpr, *fopfile(char *, char *);
 float xlen, ylen, alpha, ref_lon, ref_lat, rlon, rlat;
 float dx, dy, xf, yf;
 

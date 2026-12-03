@@ -14,7 +14,7 @@ FILE *fopfile(char*, char*);
 
 main(int ac,char **av)
 {
-FILE *fopfile(), *fpr, *fpw;
+FILE *fopfile(char *, char *), *fpr, *fpw;
 float mlat, mlon, xazim, mrot;
 float kperd_n, kperd_e, ar1, ar2, ar3, ar4;
 float xp, yp, zp, plon, plat;

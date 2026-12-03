@@ -25,7 +25,7 @@ main(ac,av)
 int ac;
 char **av;
 {
-FILE *fopfile(), *fp;
+FILE *fopfile(char *, char *), *fp;
 struct statinfo si[MAX_STAT];
 float h, mlat, mlon;
 float kperd_n, kperd_e, ar1, ar2, ar3, ar4;

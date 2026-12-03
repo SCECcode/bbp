@@ -34,7 +34,7 @@ main(ac,av)
 int ac;
 char **av;
 {
-FILE *fpw, *fpr, *fopfile();
+FILE *fpw, *fpr, *fopfile(char *, char *);
 struct sc *sc;
 struct fc *fc;
 float xx, yy, zz, r, cdmin;

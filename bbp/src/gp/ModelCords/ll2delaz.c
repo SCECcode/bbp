@@ -15,7 +15,7 @@ main(ac,av)
 int ac;
 char **av;
 {
-FILE *fopfile(), *fpr, *fpw;
+FILE *fopfile(char *, char *), *fpr, *fpw;
 double slat, slon;
 double elat, elon;
 double alpha, beta, cosA, cosB, sinB, sinC, dperr;

@@ -27,7 +27,7 @@ main(ac,av)
 int ac;
 char **av;
 {
-FILE *fpw, *fopfile();
+FILE *fpw, *fopfile(char *, char *);
 float *flon, *flat, modellon, modellat, modelrot, x, y;
 float h, ar1, ar2, ar3, ar4, latavg;
 float cosR, sinR, kmlon, kmlat;
