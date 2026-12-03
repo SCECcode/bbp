@@ -501,7 +501,7 @@ for(iseg=0;iseg<nseg;iseg++)
 
 void write2gsf(struct generic_slip *gslip,struct pointsource *ps,char *ifile,char *ofile)
 {
-FILE *fpr, *fpw, *fopfile();
+FILE *fpr, *fpw, *fopfile(char *, char *);
 int ip;
 char str[1024];
 

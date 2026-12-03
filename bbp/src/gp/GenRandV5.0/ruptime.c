@@ -263,7 +263,7 @@ for(i=0;i<vm->nlay;i++)
 
 void read_velmodel(char *vfile,struct velmodel *vm)
 {
-FILE *fpr, *fopfile();
+FILE *fpr, *fopfile(char *, char *);
 int i;
 char str[512];
 
@@ -300,7 +300,7 @@ fclose(fpr);
 
 void read_Fvelmodel(char *vfile,struct velmodel *vm)
 {
-FILE *fpr, *fopfile();
+FILE *fpr, *fopfile(char *, char *);
 int i, nr;
 char str[512];
 

@@ -5,7 +5,7 @@
 
 void write_field(char *file,struct pointsource *ps,char *type,int nx,int ny,float *dx,float *dy)
 {
-FILE *fpw, *fopfile();
+FILE *fpw, *fopfile(char *, char *);
 float xx, yy;
 int i, j;
 
@@ -178,7 +178,7 @@ return(temp);
 
 struct pointsource *read_ruppars(char *file,struct pointsource *psrc,float *mag,int *nx,int *ny,float *dx,float *dy,float *dtop,float *stk,float *dip,float *elon,float *elat)
 {
-FILE *fpr, *fopfile();
+FILE *fpr, *fopfile(char *, char *);
 float area;
 int i, nn;
 char str[1024];
@@ -318,7 +318,7 @@ return(psrc);
 
 struct pointsource *read_gsfpars(char *file,struct pointsource *psrc,struct generic_slip *gslip,float *dx,float *dy,float *dtop,float *dip)
 {
-FILE *fpr, *fopfile();
+FILE *fpr, *fopfile(char *, char *);
 size_t blen;
 int i, nn;
 char str[1024];
@@ -410,7 +410,7 @@ return(psrc);
 
 struct pointsource *read_gsfpars_vsden(char *file,struct pointsource *psrc,struct generic_slip *gslip,float *dx,float *dy,float *dtop,float *dip,int read_vsden)
 {
-FILE *fpr, *fopfile();
+FILE *fpr, *fopfile(char *, char *);
 size_t blen;
 int i, nn;
 char str[1024];
@@ -528,7 +528,7 @@ return(psrc);
 
 struct pointsource *read_gsfpars_vsden_as(char *file,struct pointsource *psrc,struct generic_slip *gslip,float *dx,float *dy,float *dtop,float *dip,int read_vsden,int read_aseis)
 {
-FILE *fpr, *fopfile();
+FILE *fpr, *fopfile(char *, char *);
 size_t blen;
 int i, nn;
 char str[1024];
@@ -689,7 +689,7 @@ return(psrc);
 
 struct pointsource *read_gsfpars_gsf2(char *file,struct pointsource *psrc,struct generic_slip *gslip,float *dx,float *dy,float *dtop,float *dip,float *rvfrac)
 {
-FILE *fpr, *fopfile();
+FILE *fpr, *fopfile(char *, char *);
 size_t blen;
 int i, j, k, nv;
 char str[1024], *str_p, word[256], val[256];
