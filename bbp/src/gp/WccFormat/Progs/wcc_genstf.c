@@ -20,7 +20,7 @@ int size_float = sizeof(float);
 
 main(int ac,char **av)
 {
-FILE *fpw, *fopfile();
+FILE *fpw, *fopfile(char *, char *);
 struct statdata head1;
 float *st;
 int nt6, nt, it, i, j, ip;

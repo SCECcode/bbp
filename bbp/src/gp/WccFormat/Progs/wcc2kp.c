@@ -6,7 +6,7 @@ main(ac,av)
 int ac;
 char **av;
 {
-FILE *fpw, *fopfile();
+FILE *fpw, *fopfile(char *, char *);
 struct statdata head1;
 float *s1;
 int i, nt6, j;

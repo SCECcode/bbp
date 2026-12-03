@@ -48,7 +48,7 @@ int npass = 2;
 float f1 = 0.0;
 float f2 = 1.0e+15;
 
-FILE *fpr1, *fpr2, *fpw, *fopfile();
+FILE *fpr1, *fpr2, *fpw, *fopfile(char *, char *);
 char infile1[128];
 char infile2[128];
 char outfile[128];

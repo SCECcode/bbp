@@ -78,7 +78,7 @@ int ac;
 char **av;
 {
 struct statdata head1;
-FILE *fp, *fopfile();
+FILE *fp, *fopfile(char *, char *);
 float space[50000];
 struct faultparam fault;
 struct modelparam model;

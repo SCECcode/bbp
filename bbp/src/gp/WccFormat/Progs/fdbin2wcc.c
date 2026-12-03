@@ -7,7 +7,7 @@ float float_swap(char *);
 
 main(int ac, char **av)
 {
-FILE *fpr, *fopfile();
+FILE *fpr, *fopfile(char *, char *);
 struct statdata shead;
 struct tsheader tshead;
 struct seisheader seishead;

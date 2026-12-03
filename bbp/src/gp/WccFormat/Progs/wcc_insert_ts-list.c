@@ -9,7 +9,7 @@ float float_swap(char *);
 
 main(int ac, char **av)
 {
-FILE *fpr, *fopfile();
+FILE *fpr, *fopfile(char *, char *);
 struct statdata head1, head2, head3;
 struct tsheader tshead;
 float *s1, *s2, *s3, *sbuf, *sptr1, *sptr2, *sptr3;

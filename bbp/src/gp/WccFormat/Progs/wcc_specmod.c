@@ -16,7 +16,7 @@ int size_int = sizeof(int);
 
 main(int ac,char **av)
 {
-FILE *fpr, *fopfile();
+FILE *fpr, *fopfile(char *, char *);
 struct statdata head1;
 float *s1, vref, vsite, vrat;
 int nt_p2;

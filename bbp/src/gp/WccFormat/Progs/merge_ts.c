@@ -6,7 +6,7 @@ float float_swap(char *);
 
 main(int ac, char **av)
 {
-FILE *fpr, *fopfile();
+FILE *fpr, *fopfile(char *, char *);
 struct tsheader tshead;
 struct tsheader_proc *tshead_p;
 int i, j, ix, iy, it;

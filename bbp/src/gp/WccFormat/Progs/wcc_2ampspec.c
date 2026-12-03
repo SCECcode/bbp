@@ -32,7 +32,7 @@ int resamp = 1;
 float smoothlen = 0.0;
 float tap_per = TAP_PERC;
 
-FILE *fpr, *fpw, *fopfile();
+FILE *fpr, *fpw, *fopfile(char *, char *);
 char header[128];
 char infile[128];
 char outfile[128];

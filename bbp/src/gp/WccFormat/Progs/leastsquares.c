@@ -9,7 +9,7 @@ void lsqr(float *x,float *y,float *w,int np,float *c0,int order);
 
 main(int ac,char **av)
 {
-FILE *fpr, *fpw, *fopfile();
+FILE *fpr, *fpw, *fopfile(char *, char *);
 float *xp, *yp, *wp, *c0, x0, y0;
 int i, nterms, nx, ix, np, ip;
 int getxmin, getxmax;

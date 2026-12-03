@@ -7,7 +7,7 @@ float float_swap(char *);
 
 main(int ac, char **av)
 {
-FILE *fpr, *fopfile();
+FILE *fpr, *fopfile(char *, char *);
 struct seisheader seishead;
 int fd, i, j, k, n, ngf[10000], nfile;
 

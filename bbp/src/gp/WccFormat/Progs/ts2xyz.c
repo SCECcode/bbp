@@ -19,7 +19,7 @@ struct xyz
 
 main(int ac,char **av)
 {
-FILE *fpr, *fopfile();
+FILE *fpr, *fopfile(char *, char *);
 struct xyz *c0, *c1, *c2;
 struct tsheader tshead;
 float *val, *val2, *xs, *ys, *zs, *p1, *p2;
@@ -575,7 +575,7 @@ char *outf;
 struct xyz *cc;
 int ob, nn, code;
 {
-FILE *fpw, *fopfile();
+FILE *fpw, *fopfile(char *, char *);
 int fdw, i;
 char str[512];
 
