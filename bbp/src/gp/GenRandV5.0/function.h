@@ -132,3 +132,8 @@ void srf_hfadj(struct standrupformat *,int,int,struct vruppars *,float *,float *
 
 void spline_natural(int,float *,float *,float *, float *);
 void splint_vector(int,float *,float *,float *,int,float *, float *);
+
+void scale_slip_r_vsden(struct pointsource *ps,float *sr,int nstk,int ndip,int nys,float *dx,float *dy,float *dtop,float *dip,float *mom,float *savg,float *smax);
+void get_rupt(struct velmodel *vm,float *h,float *srcd,float *recd,float *srcr,float *recr,double *p,double *rad,float *tt);
+void load_command_srf(struct standrupformat *,int,char **);
+void load_seed_srf(struct standrupformat *srf,int,int);
