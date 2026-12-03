@@ -18,7 +18,7 @@ FILE *fopfile(char*, char*);
 
 main(int ac,char **av)
 {
-FILE *fpr, *fopfile();
+FILE *fpr, *fopfile(char *name,char *mode);
 float *per, *sa1, *sa2, *res1, *res2, *avgr, v[8];
 int i, np2, np;
 float flo = 0.0;
