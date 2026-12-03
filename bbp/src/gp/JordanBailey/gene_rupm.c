@@ -97,7 +97,7 @@ do_cnvlv(s,u,nt,stf,nstf);
 
 void read_gene(struct gene *grm,char *rfile,float *len2)
 {
-FILE *fopfile(), *fpr;
+FILE *fopfile(char *, char *), *fpr;
 int i, j, k, it;
 char string[256], *sptr;
 

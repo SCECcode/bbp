@@ -150,7 +150,7 @@ do_cnvlv(s,u,nt,stf,nstf);
 
 void read_okumura(struct okumura *orm,char *rfile,float *len2)
 {
-FILE *fopfile(), *fpr;
+FILE *fopfile(char *, char *), *fpr;
 int i, j, k, kp;
 char string[256];
 

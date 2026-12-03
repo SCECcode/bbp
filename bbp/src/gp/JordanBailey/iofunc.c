@@ -168,7 +168,7 @@ rite(fd,&totlen,sizeof(int));
 
 void write_seis(char *dir,char *stat,char *sname,char *comp,float *st,float *dt,int nt,float *ts)
 {
-FILE *fopfile(), *fpw;
+FILE *fopfile(char *, char *), *fpw;
 int i, j, nt6;
 char outfile[2048], header[128], stitle[128];
 

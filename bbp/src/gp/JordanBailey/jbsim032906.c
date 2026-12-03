@@ -4,7 +4,7 @@
 
 main(int ac,char **av)
 {
-FILE *fopfile(), *fpr, *fpwsv, *fpwrt, *fpwtr;
+FILE *fopfile(char *, char *), *fpr, *fpwsv, *fpwrt, *fpwtr;
 struct gfheader gfhead[4];
 float maxgft;
 struct gfparam gfpar;

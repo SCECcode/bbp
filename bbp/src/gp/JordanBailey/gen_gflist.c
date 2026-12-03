@@ -8,7 +8,7 @@
 
 main(int ac,char **av)
 {
-FILE *fopfile(), *fplist;
+FILE *fopfile(char *, char *), *fplist;
 struct gfheader gfhead[4];
 float maxgft;
 struct gfparam gfpar;

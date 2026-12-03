@@ -120,7 +120,7 @@ do_cnvlv(s,u,nt,stf,nstf);
 
 void read_rob(struct rob *rrm,char *rfile,float *tsf)
 {
-FILE *fopfile(), *fpr;
+FILE *fopfile(char *, char *), *fpr;
 float elon, elat, stk, dip, dtop, shyp, dhyp;
 float xmax, xavg, sf;
 int i, j, k, it;

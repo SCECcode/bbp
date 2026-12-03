@@ -219,7 +219,7 @@ else
 
 void read_velmodel(char *vfile,struct velmodel *vm)
 {
-FILE *fpr, *fopfile();
+FILE *fpr, *fopfile(char *, char *);
 int i;
 char str[512];
 

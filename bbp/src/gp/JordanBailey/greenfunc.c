@@ -4,7 +4,7 @@
 
 void get_gfpars(struct gfparam *gfp)
 {
-FILE *fpr, *fopfile();
+FILE *fpr, *fopfile(char *, char *);
 float rng, z0;
 int i, j;
 

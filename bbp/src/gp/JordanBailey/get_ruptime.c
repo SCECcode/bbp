@@ -4,7 +4,7 @@
 
 void conv2vrup(char *vfile,struct velmodel *vm,float *dip,float *ztop,float *wid,float *rvf,float *shal_vr)
 {
-FILE *fopfile(), *fpr;
+FILE *fopfile(char *, char *), *fpr;
 int i, j, k;
 float invsinA, dep, zbot;
 char string[256];

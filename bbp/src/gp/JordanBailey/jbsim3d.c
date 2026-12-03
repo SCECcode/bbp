@@ -7,7 +7,7 @@ struct sgtindex *get_sgtpars(struct sgtfileparams *sgtfpar,struct sgtmaster *sgt
 
 int main(int ac,char **av)
 {
-FILE *fopfile(), *fpr;
+FILE *fopfile(char *, char *), *fpr;
 struct sgtfileparams sgtfilepar, sgtextract;
 struct sgtparams *sgtparms;
 struct sgtmaster sgtmast;

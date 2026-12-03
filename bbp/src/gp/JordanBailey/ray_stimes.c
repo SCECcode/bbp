@@ -8,7 +8,7 @@ void copy_vpvs(struct velmodel *vsm,struct velmodel *vpm);
 int main(int ac,char **av)
 {
 struct velmodel vpmod, vsmod;
-FILE *fpr, *fopfile();
+FILE *fpr, *fopfile(char *, char *);
 int nr, nd, i, j, ip, ishall;
 float *rng, *dep, *ptime, *stime;
 double rayp, rad;
