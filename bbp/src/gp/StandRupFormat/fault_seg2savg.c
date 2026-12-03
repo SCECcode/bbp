@@ -7,7 +7,7 @@ void moment_sum(struct velmodel *vm,float *dtop,float *dip,float *flen,float *dw
 
 main(int ac,char **av)
 {
-FILE *fopfile(), *fpr, *fpw;
+FILE *fopfile(char *, char *), *fpr, *fpw;
 float dip, dtop, flen, fwid, msum, dwid;
 int i, nseg, nlen, nwid;
 

@@ -10,7 +10,7 @@
 
 main(int ac,char **av)
 {
-FILE *fopfile(), *fpr, *fpw;
+FILE *fopfile(char *, char *), *fpr, *fpw;
 float flon, flat, fstk, fdip, ftop, flen, fwid, dlen, dwid, l2;
 float *slon, *slat, *sstk, *sdip, *srak, *sslip, *sdep, *sdx, *sdy, *stinit, *strise, *stratio;
 float shypo, dhypo, trise_min, trise_interval;

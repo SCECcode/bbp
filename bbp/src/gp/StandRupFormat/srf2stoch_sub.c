@@ -9,7 +9,7 @@
 
 void srf2stoch(int param_string_len, char** param_string, struct standrupformat* srf, struct slipfile* sfile, int debug)
 {
-FILE *fopfile(), *fpr, *fpw;
+FILE *fopfile(char *, char *), *fpr, *fpw;
 float dx, dy, len, wid, xp, yp;
 float dtop, strike, dip;
 float rr, ss, tt, tl, ravg, savg, *slip, *trise, *tinit, *sp, *tr, *ti;

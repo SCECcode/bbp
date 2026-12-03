@@ -7,7 +7,7 @@
 
 main(int ac,char **av)
 {
-FILE *fopfile(), *fpr, *fpw;
+FILE *fopfile(char *, char *), *fpr, *fpw;
 float *stf;
 float x0, y0, z0, dd, vslip, rake;
 float len2, ds0, dd0, dsf, ddf;

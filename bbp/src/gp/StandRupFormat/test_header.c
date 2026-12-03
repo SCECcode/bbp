@@ -8,7 +8,7 @@
 main(int ac,char **av)
 {
 struct standrupformat srf;
-FILE *fpr, *fopfile();
+FILE *fpr, *fopfile(char *, char *);
 char str[MAXLINE], infile[256], pword[32];
 int iseg, nseg, np_seg, np_tot;
 

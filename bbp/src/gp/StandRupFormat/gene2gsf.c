@@ -8,7 +8,7 @@ char infilebuf[MAXFILE*256];
 
 main(int ac,char **av)
 {
-FILE *fopfile(), *fpr, *fpw;
+FILE *fopfile(char *, char *), *fpr, *fpw;
 float dx, dy, *len, *wid, *strike, *dip;
 float xlon, xlat, xdep, xrak, xslp, tdel;
 int nfile, i, j, k, ip, nstk_tot, *nstk, *ndip, poff;

@@ -13,7 +13,7 @@ extern void geoutm_(double *, double *, double *, double *, int *, int *);
 
 int main(int ac,char **av)
 {
-FILE *fopfile(), *fpr, *fpw;
+FILE *fopfile(char *, char *), *fpr, *fpw;
 float *seg_lon, *seg_lat, *seg_stk, *seg_dip, *seg_rak, *seg_top, *seg_len, *seg_wid, l2;
 float *flon, *flat, *fstk, *fdip, *frak, *fslip, *fdep, *fdx, *fdy, flen, fwid;
 float **seg_slip, *seg_sptr;

@@ -9,7 +9,7 @@
 
 int main(int ac,char **av)
 {
-FILE *fopfile(), *fpr, *fpw;
+FILE *fopfile(char *, char *), *fpr, *fpw;
 float dx, dy, len, wid, xp, yp;
 float dtop, strike, dip;
 float rr, ss, tt, tl, ravg, savg, *slip, *trise, *tinit, *sp, *tr, *ti;
