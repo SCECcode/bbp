@@ -106,11 +106,20 @@ struct sorted
 	{ float time; int i1, i2;};
 
 /* FUNCTION DECLARATIONS	*/
-int
-	compar();
-float
+/*int
+  compar(); */
+/* Using full definitions below to work with recent gcc compilers usind c23 std
+  float
 	ex0(), fd5(), fd6(), fd7(), fd8(),         /* VIDALE'S STENCILS */
-        fdh3d(),fdhne(),fdh2d(),fdhnf();           /* HOLE'S STENCILS */
+/*        fdh3d(),fdhne(),fdh2d(),fdhnf();           /* HOLE'S STENCILS */
+
+int compar(struct sorted *a, struct sorted *b);
+float fdh2d(float t1,float t2,float t3,float ss0,float s1,float s2,float s3);
+float fdh3d(float t1,float t2,float t3,float t4,float t5,float t6,float t7,
+	    float ss0,float s1,float s2,float s3,float s4,float s5,float s6,float s7);
+float fdhne(float t1,float t2,float t3,float t4,float t5,float ss0,float s1,float s2,float s3);
+float fdhnf(float t1,float t2,float t3,float t4,float t5,float ss0,float s1);
+
 
 /* void raytracing_(hypo,grid,step,velfile,timefile,timing) */
 void raytracing_(hypo,grid,step,PS_flag)
@@ -1725,7 +1734,7 @@ float fdh3d(t1,t2,t3,t4,t5,t6,t7,ss0,s1,s2,s3,s4,s5,s6,s7)
 	*/
 {
   float x,slo;
-  double sqrt();
+  /*  double sqrt();*/
   slo = .125*(ss0+s1+s2+s3+s4+s5+s6+s7);
   x = 6.*slo*slo - (t4-t2)*(t4-t2) - (t2-t6)*(t2-t6) - (t6-t4)*(t6-t4)
                  - (t7-t5)*(t7-t5) - (t5-t1)*(t5-t1) - (t1-t7)*(t1-t7);
@@ -1748,7 +1757,7 @@ float fdhne(t1,t2,t3,t4,t5,ss0,s1,s2,s3)
 	t4,t5 beside t2 on old face opposite each other */
 {
   float x,slo;
-  double sqrt();
+  /*  double sqrt();*/
   slo = .25*(ss0+s1+s2+s3);
   x = 2.*slo*slo - (t3-t1)*(t3-t1) - .5*(t5-t4)*(t5-t4);
   if (x>=0.)  {
@@ -1769,7 +1778,7 @@ float fdh2d(t1,t2,t3,ss0,s1,s2,s3)
       */
 {
   float x,slo;
-  double sqrt();
+  /*  double sqrt();*/
   slo = .25*(ss0+s1+s2+s3);
   x = 2.*slo*slo - (t3-t1)*(t3-t1);
   if (x>=0.)  {
@@ -1791,7 +1800,7 @@ float fdhnf(t1,t2,t3,t4,t5,ss0,s1)
 	*/
 {
   float x,slo;
-  double sqrt();
+  /*  double sqrt();*/
   slo = .5*(ss0+s1);
   x = slo*slo - .25*( (t4-t2)*(t4-t2) + (t5-t3)*(t5-t3) );
   if (x>=0.)  {
