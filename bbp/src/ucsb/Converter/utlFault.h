@@ -35,3 +35,6 @@ typedef struct{
 void readIn(globalIn *in,char filename[]);
 void convert2PC(globalIn *in,pcOut *out);
 void writePC(pcOut *out);
+
+/* Additional function declarations */
+void writeKM(pcOut *out);

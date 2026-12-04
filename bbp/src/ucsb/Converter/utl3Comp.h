@@ -24,3 +24,7 @@ void readStatList(ALLSEIS *se);
 void read3comps(ALLSEIS *se);
 void read3compsBB(ALLSEIS *se);
 void write3Comp(ALLSEIS *se);
+
+/* Additional function declarations */
+void readStatListxy(ALLSEIS *se);
+void write3Compxy(ALLSEIS *se);
