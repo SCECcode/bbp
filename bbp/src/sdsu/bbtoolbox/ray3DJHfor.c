@@ -113,7 +113,7 @@ struct sorted
 	ex0(), fd5(), fd6(), fd7(), fd8(),         /* VIDALE'S STENCILS */
 /*        fdh3d(),fdhne(),fdh2d(),fdhnf();           /* HOLE'S STENCILS */
 
-int compar(struct sorted *a, struct sorted *b);
+int compar(const void *a, const void *b);
 float fdh2d(float t1,float t2,float t3,float ss0,float s1,float s2,float s3);
 float fdh3d(float t1,float t2,float t3,float t4,float t5,float t6,float t7,
 	    float ss0,float s1,float s2,float s3,float s4,float s5,float s6,float s7);
@@ -1712,12 +1712,24 @@ void raytracing_(hypo,grid,step,PS_flag)
 
 /* -------------------------------------------------------------------------- */
 
+/* Updated function to work with c23 std
 int compar(a,b)
 struct sorted *a, *b;
 {
 	if(a->time > b->time) return(1);
 	if(b->time > a->time) return(-1);
 	else return(0);
+}
+*/
+
+int compar(const void *a, const void *b)
+{
+  const struct sorted *sa = (const struct sorted *)a;
+  const struct sorted *sb = (const struct sorted *)b;
+
+  if(sa->time > sb->time) return(1);
+  if(sb->time > sa->time) return(-1);
+  else return(0);
 }
 
 /* 3D TRANSMISSION STENCIL
