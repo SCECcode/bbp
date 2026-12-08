@@ -439,7 +439,7 @@ c        open (13,file=file_gmt)
         mdipa = nint(dipa)
 
         write (12,820) mstra, mdipa, zz, x0,y0
-815     format (f11.6,1x,f11.6,2(1xi6),2(f10.4))
+815     format (f11.6,1x,f11.6,2(1x,i6),2(f10.4))
 820     format (1x,i3,1x,i3,3(1x,f10.4))
 c  CORNER FREQUENCY
         shearmod = dens*vss*vss
