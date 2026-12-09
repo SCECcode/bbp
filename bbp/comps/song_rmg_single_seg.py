@@ -805,9 +805,9 @@ class SongRMGSS(object):
 
         t1 = time.time()
 
-        eig_d, eig_v = np.linalg.eig(cm)
+        eig_d, eig_v = np.linalg.eigh(cm)
         eig_d[eig_d < 0.01] = 0.01
-        cm = np.dot(np.dot(eig_v, np.diag(eig_d)), (eig_v.T))
+        cm = eig_v @ np.diag(eig_d) @ eig_v.T
 
         # Step 2 done, look how long it took
         t2 = time.time()
