@@ -35,7 +35,7 @@
         "NumPy 1.18.5+",
         "SciPy 1.4.1+",
         "Pyproj 2.6.1+",
-        "Numba 0.55.2+"
+        "Numba 0.55.2+",
         "GNU compilers (gcc, gfortran) 8+",
         "FFTW library 3.3.8+"
     ],
