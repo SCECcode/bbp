@@ -8,6 +8,7 @@ jobs:
   bbp-build-linux:
     runs-on: ubuntu-latest
     strategy:
+      fail-fast: false # Ensures other matrix jobs finish and upload logs if one fails
       matrix:
         python-version: [ "3.10", "3.11", "3.12", "3.13", "3.14" ]
     steps:
@@ -35,3 +36,10 @@ jobs:
     - name: test bbp
       run: ./.github/scripts/bbp-test-ci.sh
       shell: bash
+    - name: Save custom logs
+      if: always()
+      uses: actions/upload-artifact@v7
+      with:
+	name: custom-logs-${{ matrix.python-version }}
+	path: ${{ github.workspace }}/../bbp_data/logs/*/*.log
+	if-no-files-found: warn
