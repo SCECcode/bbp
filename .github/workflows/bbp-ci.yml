@@ -41,5 +41,8 @@ jobs:
       uses: actions/upload-artifact@v7
       with:
         name: custom-logs-${{ matrix.python-version }}
-        path: /home/runner/work/bbp/bbp_data/logs/*/*.log
+        path: |
+          /home/runner/work/bbp/bbp_data/logs/*/*.log
+          /home/runner/work/bbp/bbp_data/outdata/*/*
+        retention-days: 3
         if-no-files-found: warn
