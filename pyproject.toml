@@ -1,0 +1,76 @@
+[build-system]
+
+requires = ["scikit-build-core"]
+build-backend = "scikit_build_core.build"
+
+[tool.scikit-build]
+
+# Platform-specific wheel (compiled binaries) that is not tied to a Python
+# version: py3-none-<platform>. No top-level Python package is auto-detected;
+# CMakeLists.txt installs the whole bbp/ tree.
+wheel.py-api = "py3"
+wheel.packages = []
+# .gitignore has "lib/", which would drop this tracked file; the makefile needs the dir
+sdist.include = ["bbp/src/gp/getpar/lib/readme.txt"]
+sdist.exclude = ["bbp/tests"]
+
+[[tool.dynamic-metadata]]
+
+field = "version"
+provider = "scikit_build_core.metadata.regex"
+input = "bbp/comps/version.txt"
+regex = '(?P<value>\d[^\s]*)'
+
+
+[project]
+
+name = "bbp"
+dynamic = ["version"]
+authors = [{ name = "Fabio Silva", email = "fsilva@usc.edu" }]
+maintainers = [
+    { name = "Scott Callaghan", email = "scottcal@usc.edu" },
+    { name = "Rajiv Mayani", email = "mayani@isi.edu" },
+]
+description = "The Southern California Earthquake Center (SCEC) Broadband Platform (BBP) is a software system that can generate 0-20+ Hz seismograms for historical and scenario earthquakes in California, Eastern North America, and Japan using several alternative computational methods."
+readme = { file = "README.md", content-type = "text/markdown" }
+license = "BSD-3-Clause"
+license-files = ["LICENSE.txt"]
+requires-python = ">=3.10"
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Programming Language :: Python",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: 3.15",
+    "Operating System :: POSIX",
+    "Operating System :: POSIX :: Linux",
+    "Environment :: Console",
+    "Intended Audience :: Science/Research",
+    "Topic :: Scientific/Engineering",
+]
+dependencies = [
+    "numpy>=2.2.6",
+    "scipy>=1.15.3",
+    "matplotlib>=3.10.9",
+    "pyproj>=3.7.1",
+    "numba>=0.68.1",
+]
+
+
+[project.urls]
+
+Homepage = "https://github.com/SCECcode/bbp"
+Repository = "https://github.com/SCECcode/bbp"
+Issues = "https://github.com/SCECcode/bbp/issues"
+Documentation = "https://github.com/SCECcode/bbp/wiki"
+
+
+[tool.codespell]
+
+builtin = ["clear", "rare", "informal", "names"]
+ignore-words-list = ["SHS"]
+skip = "*.png,uv.lock,./docs/_build/*"

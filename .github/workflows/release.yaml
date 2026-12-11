@@ -7,15 +7,25 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
-        with:
-          enable-cache: true
-          prune-cache: false
-      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
-        with:
-          python-version-file: pyproject.toml
       - run: echo "SOURCE_DATE_EPOCH=$(git log -1 --pretty=%ct)" >> $GITHUB_ENV
-      - run: uv build
+      - uses: pypa/cibuildwheel@c00fd09edf27d24e38c7ca523f71e198115bee93 # v4.4.0
+        with:
+          output-dir: dist
+        env:
+          # One build is enough: the wheel is py3-none-<platform>
+          CIBW_BUILD: cp310-manylinux_x86_64
+          CIBW_MANYLINUX_X86_64_IMAGE: manylinux_2_28
+          CIBW_ENVIRONMENT_LINUX: FFTW_INCDIR=/usr/local/include FFTW_LIBDIR=/usr/local/lib
+          CIBW_BEFORE_ALL_LINUX: |
+            dnf install -y gcc-toolset-14-gcc-gfortran wget
+            cd /tmp
+            wget -q https://g-3a9041.a78b8.36fe.data.globus.org/bbp/releases/22.4.0/fftw-3.3.8.tar.gz
+            tar -xzf fftw-3.3.8.tar.gz && cd fftw-3.3.8
+            ./configure --enable-shared=no --with-pic && make -j"$(nproc)" && make install && make distclean
+            ./configure --enable-shared=no --with-pic --enable-float && make -j"$(nproc)" && make install
+          CIBW_TEST_COMMAND: python -c "import pynga, install_cfg"
+      - uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
+      - run: uv build --sdist --out-dir dist
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: dist
