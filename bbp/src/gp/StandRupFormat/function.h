@@ -71,3 +71,4 @@ void srf_to_mrf6_dsampXXX(struct standrupformat *,struct standrupformat *,struct
 void srf_to_mrf6_dsamp(struct standrupformat *,struct standrupformat *,struct velmodel *,int,int,int,int,int,int,int,char **);
 
 void srf_dwnsamp(struct standrupformat *,struct standrupformat *,int,int,int,int,int,int,char **);
+void srf_dwnsamp_d(struct standrupformat *,struct standrupformat *,int,int,int,int,int,int,char **);

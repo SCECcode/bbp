@@ -57,7 +57,11 @@ msize = msize + (int)((1.0*msize)/(1.0*ncoarsestk*ncoarsedip));
 
 fprintf(stderr,"memory esimate (Gb)= %.4f\n",1.0e-09*msize);
 
+/*
 srf_dwnsamp(&srf_in,&srf_out,ncoarsestk,ncoarsedip,stk_off,dip_off,print_command,ac,av);
+*/
+/* double precision 20261215 */
+srf_dwnsamp_d(&srf_in,&srf_out,ncoarsestk,ncoarsedip,stk_off,dip_off,print_command,ac,av);
 
 write_srf(&srf_out,outfile,outbin);
 }
