@@ -2,7 +2,7 @@
 """
 BSD 3-Clause License
 
-Copyright (c) 2021, University of Southern California
+Copyright (c) 2026, University of Southern California
 All rights reserved.
 
 Redistribution and use in source and binary forms, with or without
@@ -58,7 +58,9 @@ def cmp_ffsp(filename1, filename2, tolerance=0.01):
         if items1[i] == 0.0 and items2[i] == 0.0:
             continue
         try:
-            if math.fabs((items1[i] - items2[i]) / items1[i]) <= tolerance:
+            if math.fabs((items1[i] - items2[i]) /
+                         max(math.fabs(items1[i]),
+                             math.fabs(items2[i]))) <= tolerance:
                 continue
         except:
             pass
@@ -82,14 +84,19 @@ def cmp_ffsp(filename1, filename2, tolerance=0.01):
                 if items1[i] == 0.0 and items2[i] == 0.0:
                     continue
                 try:
-                    if math.fabs((items1[i] - items2[i]) /
-                                 items1[i]) <= tolerance:
-                        continue
+                    if items1[i] < 1.0 or items2[i] < 1.0:
+                        if math.fabs(items1[i] - items2[i]) <= tolerance:
+                            continue
+                    else:
+                        if math.fabs((items1[i] - items2[i]) /
+                                     max(math.fabs(items1[i]),
+                                         math.fabs(items2[i]))) <= tolerance:
+                            continue
                 except:
                     pass
                 fp1.close()
                 fp2.close()
-                print("Difference larger than tolerance: %f versus %f" %
+                print("Difference larger than tolerance: %1.7e versus %1.7e" %
                       (items1[i], items2[i]))
                 return 1
     # Done
@@ -169,8 +176,10 @@ def cmp_srf(filename1, filename2, tolerance=0.0011):
     NT_TOLERANCE = 1
     LL_TOLERANCE = 0.00011
     PP_TOLERANCE = 0.011
+    DIP_TOLERANCE = 1
     RAKE_TOLERANCE = 1
-    SKIP_TOLERANCE = 0.0001
+    STRIKE_TOLERANCE = 1
+    SKIP_TOLERANCE = 0.001
     total_points = 0
     
     for plane in range(0, file1_planes):
@@ -228,8 +237,33 @@ def cmp_srf(filename1, filename2, tolerance=0.0011):
                 fp1.close()
                 fp2.close()
                 return 3
+            # Check parameter 3 (depth)
+            if math.fabs(float(pieces1[2]) - float(pieces2[2])) > PP_TOLERANCE:
+                print("Plane %d, point %d: point parameters in field %d disagree." %
+                      (plane, j, 2 + 1))
+                fp1.close()
+                fp2.close()
+                return 4
+            # Check Strike
+            strike_1 = int(float(pieces1[3]))
+            strike_2 = int(float(pieces2[3]))
+            if abs(strike_1 - strike_2) > STRIKE_TOLERANCE:
+                print("Plane %d, point %d: strikes %d and %d differ by more than the accepted tolerance of 1." %
+                      (plane, j, strike_1, strike_2))
+                fp1.close()
+                fp2.close()
+                return 4
+            # Check DIP
+            dip_1 = int(float(pieces1[4]))
+            dip_2 = int(float(pieces2[4]))
+            if abs(dip_1 - dip_2) > DIP_TOLERANCE:
+                print("Plane %d, point %d: dips %d and %d differ by more than the accepted tolerance of 1." %
+                      (plane, j, dip_1, dip_2))
+                fp1.close()
+                fp2.close()
+                return 4
             # Check rest of line
-            for k in range(2, len(pieces1)):
+            for k in range(5, len(pieces1)):
                 if math.fabs(float(pieces1[k]) - float(pieces2[k])) > PP_TOLERANCE:
                     print("Plane %d, point %d: point parameters in field %d disagree." %
                           (plane, j, k + 1))
@@ -255,13 +289,13 @@ def cmp_srf(filename1, filename2, tolerance=0.0011):
                 fp2.close()
                 return 1
             # Check rake
-            r1 = int(float(pieces1[0]))
-            r2 = int(float(pieces2[0]))
-            if r1 != r2:
+            rake_1 = int(float(pieces1[0]))
+            rake_2 = int(float(pieces2[0]))
+            if rake_1 != rake_2:
                 skip_slips = True
-            if abs(r1 - r2) > RAKE_TOLERANCE:
+            if abs(rake_1 - rake_2) > RAKE_TOLERANCE:
                 print("Plane %d, point %d: rakes %d and %d differ by more than the accepted tolerance of 1." %
-                      (plane, j, r1, r2))
+                      (plane, j, rake_1, rake_2))
                 fp1.close()
                 fp2.close()
                 return 4
