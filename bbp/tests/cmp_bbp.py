@@ -405,7 +405,10 @@ def cmp_resid(filename1, filename2, tolerance=0.0015):
     for i in range(1, len(data1)):
         pieces1 = data1[i].split()
         pieces2 = data2[i].split()
-        for j in range(0, 13):
+        # First value is the EQ ID, we don't compare it as the FASGoF code
+        # will append the sim id to it (which will obviously be different
+        # from the reference one)
+        for j in range(1, 13):
             if pieces1[j] != pieces2[j]:
                 print("Line %d: %s and %s don't agree." %
                       ((i + 1), pieces1[j], pieces2[j]))

@@ -2,7 +2,7 @@
 """
 BSD 3-Clause License
 
-Copyright (c) 2021, University of Southern California
+Copyright (c) 2026, University of Southern California
 All rights reserved.
 
 Redistribution and use in source and binary forms, with or without
@@ -94,29 +94,53 @@ class TestFAS(unittest.TestCase):
         fas_obj = FAS(self.stations, "NR", sim_id=self.sim_id)
         fas_obj.run()
 
-        # Check output
+        # Check FAS EAS output
         for i in range(11, 14):
-            calc_fas_ref_file = os.path.join(self.install.A_TEST_REF_DIR,
-                                             "fas", "s%02d.smc8.smooth.fs.col" % (i))
-            calc_fas_file = os.path.join(self.install.A_OUT_DATA_DIR,
-                                         str(self.sim_id), "FAS",
-                                         "%d.s%02d.smc8.smooth.fs.col" % (self.sim_id, i))
-            self.assertFalse(cmp_bbp.cmp_fas(calc_fas_file,
-                                             calc_fas_ref_file,
+            calc_fas_eas_ref_file = os.path.join(self.install.A_TEST_REF_DIR,
+                                                 "fas", "s%02d.eas.fs.col" % (i))
+            calc_fas_eas_file = os.path.join(self.install.A_OUT_DATA_DIR,
+                                             str(self.sim_id), "FAS",
+                                             "%d.s%02d.eas.fs.col" % (self.sim_id, i))
+            self.assertFalse(cmp_bbp.cmp_fas(calc_fas_eas_file,
+                                             calc_fas_eas_ref_file,
                                              tolerance=0.005) != 0,
                              "output fas file %s does not match reference fas file %s" %
-                             (calc_fas_file, calc_fas_ref_file))
+                             (calc_fas_eas_file, calc_fas_eas_ref_file))
             
-            obs_fas_ref_file = os.path.join(self.install.A_TEST_REF_DIR,
-                                            "fas", "obs.s%02d.smc8.smooth.fs.col" % (i))
-            obs_fas_file = os.path.join(self.install.A_OUT_DATA_DIR,
-                                        str(self.sim_id), "FAS",
-                                        "obs.s%02d.smc8.smooth.fs.col" % (i))
-            self.assertFalse(cmp_bbp.cmp_fas(obs_fas_file,
-                                             obs_fas_ref_file,
+            obs_fas_eas_ref_file = os.path.join(self.install.A_TEST_REF_DIR,
+                                                "fas", "obs.s%02d.eas.fs.col" % (i))
+            obs_fas_eas_file = os.path.join(self.install.A_OUT_DATA_DIR,
+                                            str(self.sim_id), "FAS",
+                                            "obs.s%02d.eas.fs.col" % (i))
+            self.assertFalse(cmp_bbp.cmp_fas(obs_fas_eas_file,
+                                             obs_fas_eas_ref_file,
                                              tolerance=0.005) != 0,
                              "obs fas file %s does not match reference obs fas file %s" %
-                             (obs_fas_file, obs_fas_ref_file))
+                             (obs_fas_eas_file, obs_fas_eas_ref_file))
+
+        # Check FAS SEAS output
+        for i in range(11, 14):
+            calc_fas_seas_ref_file = os.path.join(self.install.A_TEST_REF_DIR,
+                                                  "fas", "s%02d.seas.fs.col" % (i))
+            calc_fas_seas_file = os.path.join(self.install.A_OUT_DATA_DIR,
+                                              str(self.sim_id), "FAS",
+                                              "%d.s%02d.seas.fs.col" % (self.sim_id, i))
+            self.assertFalse(cmp_bbp.cmp_fas(calc_fas_seas_file,
+                                             calc_fas_seas_ref_file,
+                                             tolerance=0.005) != 0,
+                             "output fas file %s does not match reference fas file %s" %
+                             (calc_fas_seas_file, calc_fas_seas_ref_file))
+
+            obs_fas_seas_ref_file = os.path.join(self.install.A_TEST_REF_DIR,
+                                                 "fas", "obs.s%02d.seas.fs.col" % (i))
+            obs_fas_seas_file = os.path.join(self.install.A_OUT_DATA_DIR,
+                                             str(self.sim_id), "FAS",
+                                             "obs.s%02d.seas.fs.col" % (i))
+            self.assertFalse(cmp_bbp.cmp_fas(obs_fas_seas_file,
+                                             obs_fas_seas_ref_file,
+                                             tolerance=0.005) != 0,
+                             "obs fas file %s does not match reference obs fas file %s" %
+                             (obs_fas_seas_file, obs_fas_seas_ref_file))
 
 if __name__ == '__main__':
     SUITE = unittest.TestLoader().loadTestsFromTestCase(TestFAS)

@@ -2,7 +2,7 @@
 """
 BSD 3-Clause License
 
-Copyright (c) 2021, University of Southern California
+Copyright (c) 2026, University of Southern California
 All rights reserved.
 
 Redistribution and use in source and binary forms, with or without
@@ -85,17 +85,28 @@ class TestFASGof(unittest.TestCase):
                                              "%d.s%02d.acc.bbp" %
                                              (self.sim_id, i)))
             bband_utils.runprog(cmd, print_cmd=False)
-            # Copy FAS output for both synthetic and observed data
+            # Copy FAS EAS/SEAS output for both synthetic and observed data
             cmd = "cp %s %s" % (os.path.join(refdir,
-                                             "s%02d.smc8.smooth.fs.col" % (i)),
+                                             "s%02d.eas.fs.col" % (i)),
                                 os.path.join(a_outdir_fas,
-                                             "%d.s%02d.smc8.smooth.fs.col" %
+                                             "%d.s%02d.eas.fs.col" %
                                              (self.sim_id, i)))
             bband_utils.runprog(cmd, print_cmd=False)
             cmd = "cp %s %s" % (os.path.join(refdir,
-                                             "obs.s%02d.smc8.smooth.fs.col" % (i)),
+                                             "obs.s%02d.eas.fs.col" % (i)),
                                 os.path.join(a_outdir_fas,
-                                             "obs.s%02d.smc8.smooth.fs.col" % (i)))
+                                             "obs.s%02d.eas.fs.col" % (i)))
+            bband_utils.runprog(cmd, print_cmd=False)
+            cmd = "cp %s %s" % (os.path.join(refdir,
+                                             "s%02d.seas.fs.col" % (i)),
+                                os.path.join(a_outdir_fas,
+                                             "%d.s%02d.seas.fs.col" %
+                                             (self.sim_id, i)))
+            bband_utils.runprog(cmd, print_cmd=False)
+            cmd = "cp %s %s" % (os.path.join(refdir,
+                                             "obs.s%02d.seas.fs.col" % (i)),
+                                os.path.join(a_outdir_fas,
+                                             "obs.s%02d.seas.fs.col" % (i)))
             bband_utils.runprog(cmd, print_cmd=False)
 
     def test_fas_gof(self):
@@ -106,19 +117,33 @@ class TestFASGof(unittest.TestCase):
                              "NR", 'gp', 25, sim_id=self.sim_id)
         fas_gof_obj.run()
 
-        resid_ref_file = os.path.join(self.install.A_TEST_REF_DIR,
-                                      "fas", "FASGoF", "NR.fas-resid.txt")
-        resid_file = os.path.join(self.install.A_OUT_DATA_DIR,
-                                  str(self.sim_id),
-                                  "NR-%d.fas-resid.txt" % (self.sim_id))
-        self.assertFalse(cmp_bbp.cmp_resid(resid_ref_file,
-                                           resid_file,
+        # Compare EAS residuals
+        resid_eas_ref_file = os.path.join(self.install.A_TEST_REF_DIR,
+                                          "fas", "FASGoF", "NR.fas-eas-resid.txt")
+        resid_eas_file = os.path.join(self.install.A_OUT_DATA_DIR,
+                                      str(self.sim_id),
+                                      "NR-%d.fas-eas-resid.txt" % (self.sim_id))
+        self.assertFalse(cmp_bbp.cmp_resid(resid_eas_ref_file,
+                                           resid_eas_file,
                                            tolerance=0.005) != 0,
                          "output resid file %s does not match reference resid file %s" %
-                         (resid_file, resid_ref_file))
+                         (resid_eas_file, resid_eas_ref_file))
+
+        # Compare SEAS residuals
+        resid_seas_ref_file = os.path.join(self.install.A_TEST_REF_DIR,
+                                           "fas", "FASGoF", "NR.fas-seas-resid.txt")
+        resid_seas_file = os.path.join(self.install.A_OUT_DATA_DIR,
+                                       str(self.sim_id),
+                                       "NR-%d.fas-seas-resid.txt" % (self.sim_id))
+        self.assertFalse(cmp_bbp.cmp_resid(resid_seas_ref_file,
+                                           resid_seas_file,
+                                           tolerance=0.005) != 0,
+                         "output resid file %s does not match reference resid file %s" %
+                         (resid_seas_file, resid_seas_ref_file))
+
         a_outdir = os.path.join(self.install.A_OUT_DATA_DIR, str(self.sim_id))
         
-        for comp in ['fash1', 'fash2', 'seas']:
+        for comp in ['eas-fash1', 'eas-fash2', 'eas-eas', 'seas-seas']:
             bias_ref_file = os.path.join(self.install.A_TEST_REF_DIR, "fas",
                                          "FASGoF", "NR_r0-25-fas-%s.bias" % (comp))
             m90_ref_file = os.path.join(self.install.A_TEST_REF_DIR, "fas",
